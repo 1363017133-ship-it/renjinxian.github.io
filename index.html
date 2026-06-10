@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>任津娴 - 太原理工大学 · 计算机科学与技术</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: #f0f2f5;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        /* 头部区域 */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 48px;
+        }
+        .name {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .school {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+        .contact-info span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        /* 分数卡片 */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 30px 40px;
+            background: #f8f9ff;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #eef;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 28px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        .stat-label {
+            font-size: 13px;
+            color: #666;
+            margin-top: 5px;
+        }
+        /* 章节样式 */
+        .section {
+            padding: 30px 40px;
+            border-bottom: 1px solid #eee;
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        /* 项目卡片 */
+        .project-item {
+            margin-bottom: 28px;
+            padding: 16px 20px;
+            background: #fafbfe;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+        .project-item:hover {
+            background: #f5f7ff;
+            transform: translateX(5px);
+        }
+        .project-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+        .project-date {
+            font-size: 12px;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .project-desc {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        .project-contribution {
+            font-size: 13px;
+            color: #666;
+            padding-left: 16px;
+            border-left: 3px solid #667eea;
+            margin-top: 10px;
+        }
+        .tag {
+            display: inline-block;
+            background: #e8ecff;
+            color: #667eea;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-right: 8px;
+            margin-top: 8px;
+        }
+        /* 课程网格 */
+        .course-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .course-item {
+            background: #f0f2f5;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+        }
+        .course-score {
+            color: #667eea;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+        /* 荣誉奖项 */
+        .honor-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #eee;
+            font-size: 14px;
+        }
+        .honor-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .honor-date {
+            color: #999;
+            font-size: 12px;
+        }
+        /* 按钮 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #667eea;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+        .btn-outline:hover {
+            background: #667eea;
+            color: white;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #999;
+            font-size: 13px;
+            background: #fafbfe;
+        }
+        @media (max-width: 768px) {
+            .section { padding: 20px; }
+            .header { padding: 30px 20px; }
+            .name { font-size: 28px; }
+            .stats { gap: 20px; }
+            .honor-item { flex-direction: column; align-items: flex-start; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- 头部 -->
+            <div class="header">
+                <div class="avatar">👩‍🎓</div>
+                <h1 class="name">任津娴</h1>
+                <p class="school">太原理工大学 · 计算机科学与技术学院（大数据学院） · 2023级</p>
+                <div class="contact-info">
+                    <span>📧 rjx1363017133@163.com</span>
+                    <span>📞 15534341474</span>
+                    <span>📍 山西吕梁</span>
+                    <span>🎂 2005.10</span>
+                    <span>⭐ 共青团员</span>
+                </div>
+            </div>
+
+            <!-- 成绩数据 -->
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">91.43</div>
+                    <div class="stat-label">加权成绩</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">9/170</div>
+                    <div class="stat-label">专业排名</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">577</div>
+                    <div class="stat-label">CET-4</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">493</div>
+                    <div class="stat-label">CET-6</div>
+                </div>
+            </div>
+
+            <!-- 科研经历 -->
+            <div class="section">
+                <div class="section-title">
+                    🔬 科研经历
+                </div>
+
+                <div class="project-item">
+                    <div class="project-title">融合持久同调与双视角时序的脑疾病时空诊断</div>
+                    <div class="project-date">2026.1 - 2026.5</div>
+                    <div class="project-desc">
+                        针对现有方法在挖掘脑网络中蕴含的全局拓扑结构以及有效建模大脑时序依赖关系方面存在的不足，提出一种时空分类模型。通过持久同调提取脑网络动态高阶拓扑特征，并利用多尺度卷积网络与双向LSTM从不同时间尺度捕捉脑网络的演变规律，实现自闭症的自动诊断与分类。
+                    </div>
+                    <div class="project-contribution">
+                        <strong>📌 个人贡献：</strong> 将持久同调引入动态功能连接分析；搭建并实现双视角时序动态模型；独立完成模型训练、调参与结果验证；合作完成论文撰写。<br>
+                        <strong>📄 项目成果：</strong> 拟投稿至计算机工程与应用（北大核心），<strong>第一作者</strong>。
+                    </div>
+                    <div>
+                        <span class="tag">持久同调</span>
+                        <span class="tag">双向LSTM</span>
+                        <span class="tag">多尺度卷积</span>
+                        <span class="tag">脑网络分析</span>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-title">基于多图谱早融合与ChebyNet的自闭症诊断研究</div>
+                    <div class="project-date">2026.5 至今</div>
+                    <div class="project-desc">
+                        针对单图谱脑网络分析存在的单一空间尺度问题，项目融合了AAL、Harvard、Schaefer三个互补脑图谱，通过早融合策略构建跨图谱整体FCN，并结合ChebyNet与自适应加权融合，在236例ASD数据上达到68.64%的准确率和60.22%的F1分数。
+                    </div>
+                    <div class="project-contribution">
+                        <strong>📌 个人贡献：</strong> 实现了一个基于多图谱早融合与ChebyNet的自闭症诊断模型；优化ChebyNet的阶数K。
+                    </div>
+                    <div>
+                        <span class="tag">多图谱融合</span>
+                        <span class="tag">ChebyNet</span>
+                        <span class="tag">图神经网络</span>
+                        <span class="tag">ASD诊断</span>
+                    </div>
+                </div>
+
+                <div class="project-item">
+                    <div class="project-title">基于状态机驱动的校园卡生命周期管理系统</div><div class="project-title">基于状态机驱动的校园卡生命周期管理系统</div>
+                    <div class="project-date">2025.11 - 2026.1</div>
+                    <div class="project-desc">
+                        针对高校校园卡管理中流程繁琐、资金交易缺乏安全管控等实际问题，开发了一套智慧校园一卡通管理系统。系统集成用户管理、卡片挂失补卡、线上充值消费、交易账单查询等功能，实现校园卡片全流程数字化管理。
+                    </div>
+                    <div class="project-contribution">
+                        <strong>📌 个人贡献：</strong> 设计校园卡状态机模块，系统建模数据库。
+                    </div>
+                    <div>
+                        <span class="tag">Django</span>
+                        <span class="tag">状态机设计</span>
+                        <span class="tag">数据库建模</span>
+                        <span class="tag">全栈开发</span>
+                    </div>
+                    <div style="margin-top: 12px;">
+                        <a href="https://github.com/1363017133-ship-it/campus-card-fsm-system" target="_blank" style="color:#667eea; font-size:13px;">🔗 GitHub仓库链接 →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 核心课程 -->
+            <div class="section">
+                <div class="section-title">
+                    📚 核心课程
+                </div>
+                <div class="course-grid">
+                    <div class="course-item">Web系统与技术 <span class="course-score">99</span></div>
+                    <div class="course-item">软件工程 <span class="course-score">98</span></div>
+                    <div class="course-item">概率论与数理统计 <span class="course-score">98</span></div>
+                    <div class="course-item">高等数学 <span class="course-score">98</span></div>
+                    <div class="course-item">数据结构与算法 <span class="course-score">97</span></div>
+                    <div class="course-item">机器学习 <span class="course-score">97</span></div>
+                    <div class="course-item">计算机数值方法 <span class="course-score">97</span></div>
+                    <div class="course-item">计算机组成与体系结构 <span class="course-score">94</span></div>
+                    <div class="course-item">操作系统 <span class="course-score">94</span></div>
+                </div>
+            </div>
+
+            <!-- 竞赛经历 -->
+            <div class="section">
+                <div class="section-title">
+                    🏆 竞赛经历
+                </div>   < / div>
+                <div class="honor-item">   <div class="honor-item">
+                    <div class="honor-name">🏅 全国大学生数学建模竞赛</div><div class="honor-name">🏅 全国大学生数学建模竞赛</div>
+                    <div class="honor-name">山西省一等奖 · 队长</div><div class="honor-name">山西省一等奖 · 队长</div>
+                    <div class="honor-date">2025.11</div>< = " div克难;honor-date" > 2025.11< / div>
+                </div>
+                <div class="honor-item">   <div class="honor-item">
+                    <div class="honor-name">🏅 全国大学生数学竞赛（非数学A类）</div><div class="honor-name">🏅 全国大学生数学竞赛（非数学A类）</div>
+                    <div class="honor-name">山西省二等奖 · 个人</div><div class="honor-name">山西省二等奖 · 个人</div>
+                    <div class="honor-date">2024.12</div>< = " div克难;honor-date" > 2024.12< / div>
+                </div>
+                <div class="honor-item">   <div class="honor-item">
+                    <div class="honor-name">🏅 蓝桥杯全国软件和信息技术专业人才大赛</div><div class="honor-name">🏅 蓝桥杯全国软件和信息技术专业人才大赛</div>
+                    <div class="honor-name">山西省三等奖 · 个人</div><div class="honor-name">山西省三等奖 · 个人</div>
+                    <div class="honor-date">2025.05</div>< = " div克难;honor-date" > 2025.05< / div>
+                </div>
+            </div>
+
+            <!-- 荣誉奖项 -->
+            <div class="section">   <div class="section">
+                <div class="section-title"><div class="section-title">
+                    🎖️ 荣誉奖项
+                </div>   < / div>
+                <div class="honor-item">   <div class="honor-item">
+                    <span>🏆 一等优秀学生奖学金</span>
+                    <span class="honor-date">2024</span><战事经济舱= " honor-date" > 2024< / span>
+                </div>   < / div>   “DIVA / DIVA / DIVA”。
+                <div class   类="honor-item"   "honor-item">
+                    <span>🏆 二等优秀学生奖学金</span>
+                    <span class="honor-date">2025</span><战事经济舱= " honor-date" > 2025< / span><span   跨度 class   类   类="honor-date"   "honor-date">2025</   & lt;span><战事经济舱= " honor-date" > 2025< / span>
+                </div>   < / div>
+                <div class="honor-item">   <div class   类="honor-item"   "honor-item"><span   跨度 class   类   类="honor-date"   "honor-date">2024</   & lt;span><战事经济舱= " honor-date" > 2024< / span>
+                    <span   跨度>🏆 三好学生、十佳专业学习标兵</span>
+                    <span class="honor-date">2024</span><战事经济舱= " honor-date" > 2024< / span><span   跨度 class   类   类="honor-date"   "honor-date">2024</   & lt;span><战事经济舱= " honor-date" > 2024< / span>
+                </div>   < / div>
+                <div class="honor-item">   <div class   类="honor-item"   "honor-item">
+                    <span>🏆 优秀共青团员</span>   <span   跨度>🏆 优秀共青团员</   & lt;span>
+                    <span class="honor-date">2025</span><战事经济舱= " honor-date" > 2025< / span><span   跨度 class   类   类="honor-date"   "honor-date">2025</   & lt;span><战事经济舱= " honor-date" > 2025< / span>
+                </div>   < / div>
+                <div class="honor-item">   <div class   类="honor-item"   "honor-item">
+                    <span>🏆 优秀实践队员（三下乡）</span>
+                    <span class="honor-date">2025</span><战事经济舱= " honor-date" > 2025< / span><span   跨度 class   类   类="honor-date"   "honor-date">2025</   & lt;span><战事经济舱= " honor-date" > 2025< / span>
+                </div>   < / div>
+                <div class="honor-item">   <div class   类="honor-item"><div class   类="honor-item"   "honor-item">   <div class   类   类="honor-item"   "honor-item">
+                    <span>🏆 学业优秀、文化艺术优秀、劳动实践优秀、公益服务优秀、创新创业优秀荣誉称号</span>
+                </div>   < / div>   “DIVA / DIVA / DIVA”。
+            </div>   < / div>
+
+            <!-- 学生工作 -->
+            <div class="section">   <div class   类="section">
+                <div class="section-title"><div class   类="section-title">
+                    📋 学生工作
+                </div>   < / div>   “DIVA / DIVA / DIVA”。
+                <div class="honor-item">   <div class   类="honor-item"><div class   类="honor-item"   "honor-item">   <div class   类   类="honor-item"   "honor-item">
+                    <<战事经济舱= " honor-date" > 2024< / span>span>👥 团委青年研究中心 部长</span>
+                    <<<战事经济舱= " honor-date" > 2024< / span>战事经济舱= " honor-date" > 2024< / span>span class="honor-date">2025.9 至今</span><span   跨度 class   类   类="honor-date">2025.9 至今</span>
+                </div>   < / div>   “DIVA / DIVA / DIVA”。
+                <div class="honor-item">   <div class   类="honor-item"><div class   类="honor-item"   "honor-item">   <div class   类   类="honor-item"   "honor-item">
+                    <span>🎭 班内文体委员</span>   <span>🎭 班内文体委员</span><span   跨度>🎭 班内文体委员</   & lt;span>   <span   跨度>🎭 班内文体委员</   & lt;span>
+                    <span class="honor-date">2024.3 至今</span><span class   类="honor-date">2024.3 至今</span><span   跨度 class   类   类="honor-date"   "honor-date">2024.3 至今</   & lt;span><span   跨度 class   类   类   类="honor-date"   "honor-date">2024.3 至今</   & lt;span>
+                </div>   < / div>   “DIVA / DIVA / DIVA”。
+            </div>   < / div>   “DIVA / DIVA / DIVA”。
+
+                                                                                 <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 --><!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->   <!-- GitHub 链接 -->
+            <div class="section" style="text-align: center;"><div class   类="section" style="text-align: center   中心;"><div class   类="section"   "section" style="text-align: center;"><div class   类   类="section"   "section" style="text-align: center   中心;">
+                <div class="section-title" style="justify-content: center;"><div class   类="section-title" style="justify-content: center   中心;"><div class   类="section-title"   "section-title" style="justify-content: center;"><div class   类   类="section-title"   "section-title" style="justify-content: center   中心;">
+                    🔗 更多作品
+                </   & lt;div>   < / div>   “DIVA / DIVA / DIVA”。
+                <a href="https://github.com/1363017133-ship-it" target="_blank" class="btn">GitHub</a><a   一个 href="https://github.com/1363017133-ship-it" target="_blank" class   类="btn">GitHub</a   一个><a   一个 href="https://github.com/1363017133-ship-it"“https://github.com/1363017133-ship-it" target="_blank" class="btn">GitHub</   & lt;a><a   一个   一个 href="https://github.com/1363017133-ship-it"“https://github.com/1363017133-ship-it" target="_blank" class   类="btn">GitHub</   & lt;a   一个>
+                <a href="https://1363017133-ship-it.github.io/campus-card-fsm-system/" target="_blank" class="btn btn-outline">校园卡项目演示</a><a   一个 href="https://1363017133-ship-it.github.io/campus-card-fsm-system/" target="_blank" class   类="btn btn-outline">校园卡项目演示</a   一个><a   一个 href="https://1363017133-ship-it.github.io/campus-card-fsm-system/" target="_blank" class   类="btn btn-outline">校园卡项目演示</   & lt;a><a   一个   一个 href="https://1363017133-ship-it.github.io/campus-card-fsm-system/" target="_blank" class   类   类="btn btn-outline">校园卡项目演示</   & lt;a   一个>
+            </div>   < / div>   “DIVA / DIVA / DIVA”。
+
+            <div class="footer">   <div class   类="footer"><div class   类="footer"   "footer">   <div class   类   类="footer"   "footer">
+                <p>© 2026 任津娴 | 太原理工大学计算机科学与技术学院</p>
+                <p style="margin-top: 8px; font-size: 12px;">更新于 2026年6月</p><p style="margin-top: 8px; font-size   字体大小   字体大小: 12px;">更新于 2026年6月</p><p style   风格="margin-top: 8px; font-size: 12px;">更新于 2026年6月</   & lt;p><p style   风格="margin-top: 8px; font-size   字体大小   字体大小: 12px;">更新于 2026年6月</   & lt;p>
+            </   & lt;div>   < / div>   “DIVA / DIVA / DIVA”。
+        </div>   < / div>   “DIVA / DIVA / DIVA”。
+       < / div></div>
+</body>   < / body>   “身体”“身体”
+</html>
